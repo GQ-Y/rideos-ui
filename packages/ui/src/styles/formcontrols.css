@@ -508,3 +508,6 @@
 .rideos-filter-input .rideos-daterange {
   width: 264px;
 }
+
+/* The wrapper owns the focus ring, including inputs inside legacy filter bars. */
+.rideos-input > input:focus, .rideos-input > input:focus-visible { outline: none !important; box-shadow: none !important; border: 0 !important; }

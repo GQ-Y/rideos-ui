@@ -3,7 +3,8 @@ import type { CSSProperties } from "react";
 import { createPortal } from "react-dom";
 import { CalendarOutlined, CloseCircleFilled, SwapRightOutlined } from "@ant-design/icons";
 import { cx } from "../../utils/cx";
-import { useDismiss, useFloatingPosition } from "../../utils/floating";
+import { useDismiss } from "../../utils/floating";
+import { useCalendarPosition } from "../../utils/calendarPosition";
 import { MonthPanel } from "./MonthPanel";
 
 export type DateRange = [string, string];
@@ -47,7 +48,7 @@ export function DateRangePicker({
   });
   const triggerRef = useRef<HTMLDivElement | null>(null);
   const popupRef = useRef<HTMLDivElement | null>(null);
-  const popupStyle = useFloatingPosition(triggerRef, open, { placement: "bottom-start", offset: 4 });
+  const popupStyle = useCalendarPosition(triggerRef, popupRef, open);
 
   useDismiss(open, [triggerRef, popupRef], () => {
     setOpen(false);

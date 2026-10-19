@@ -4,6 +4,7 @@ import { createPortal } from "react-dom";
 import { ClockCircleOutlined, CloseCircleFilled } from "@ant-design/icons";
 import { cx } from "../../utils/cx";
 import { Button } from "../Button";
+import { useCalendarPosition } from "../../utils/calendarPosition";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -83,9 +84,9 @@ export function TimePicker({
   const [innerValue, setInnerValue] = useState<string | null>(defaultValue ?? null);
   const value = valueProp !== undefined ? valueProp : (innerValue ?? undefined);
   const [open, setOpen] = useState(false);
-  const [popupStyle, setPopupStyle] = useState<CSSProperties>({});
   const triggerRef = useRef<HTMLDivElement | null>(null);
   const popupRef = useRef<HTMLDivElement | null>(null);
+  const popupStyle = useCalendarPosition(triggerRef, popupRef, open);
 
   const [hour, minute, second] = parseTime(value, showSeconds);
 
@@ -95,23 +96,8 @@ export function TimePicker({
     onChange?.(next);
   }
 
-  function computePosition() {
-    const trigger = triggerRef.current;
-    if (!trigger) return;
-    const rect = trigger.getBoundingClientRect();
-    const height = 232;
-    const spaceBelow = window.innerHeight - rect.bottom;
-    const openUp = spaceBelow < height + 16 && rect.top > spaceBelow;
-    setPopupStyle({
-      left: rect.left,
-      minWidth: rect.width,
-      ...(openUp ? { bottom: window.innerHeight - rect.top + 4 } : { top: rect.bottom + 4 }),
-    });
-  }
-
   function show() {
     if (disabled) return;
-    computePosition();
     setOpen(true);
   }
 
@@ -125,18 +111,11 @@ export function TimePicker({
     function onKey(event: KeyboardEvent) {
       if (event.key === "Escape") setOpen(false);
     }
-    function onReposition() {
-      computePosition();
-    }
     document.addEventListener("mousedown", onPointerDown);
     document.addEventListener("keydown", onKey);
-    window.addEventListener("resize", onReposition);
-    window.addEventListener("scroll", onReposition, true);
     return () => {
       document.removeEventListener("mousedown", onPointerDown);
       document.removeEventListener("keydown", onKey);
-      window.removeEventListener("resize", onReposition);
-      window.removeEventListener("scroll", onReposition, true);
     };
   }, [open]);
 
@@ -175,7 +154,7 @@ export function TimePicker({
           }
         }}
       >
-        <span className="rideos-select-value">{value ?? placeholder}</span>
+        <span className="rideos-select-value">{value || placeholder}</span>
         {allowClear && value && !disabled ? (
           <button
             type="button"
@@ -222,7 +201,7 @@ export function TimePicker({
                 <button type="button" className="rideos-timepicker-now" onClick={pickNow}>
                   此刻
                 </button>
-                <Button variant="primary" onClick={() => setOpen(false)}>
+                <Button variant="primary" onClick={() => { commit(hour, minute, second); setOpen(false); }}>
                   确定
                 </Button>
               </div>
