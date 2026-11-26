@@ -20,7 +20,7 @@
     "typecheck": "pnpm -r typecheck",
     "lint": "eslint .",
     "verify": "pnpm lint && pnpm typecheck && pnpm test && pnpm verify:package && pnpm --filter rideos-playground build",
-    "verify:package": "pnpm build && node scripts/verify-packages.mjs",
+    "verify:package": "pnpm build && node tests/verify-packages.mjs",
     "release:check": "node scripts/check-release-ready.mjs",
     "format": "prettier --write .",
     "gen": "node scripts/gen.mjs",

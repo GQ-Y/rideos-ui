@@ -10,3 +10,13 @@ Thumbs.db
 *.local
 coverage/
 *.tgz
+
+# 本地资料、开发输出及独立验收脚本
+/docs/
+/output/
+/.artifacts/
+/scripts/**/test-*
+/scripts/**/test_*
+/scripts/**/*.test.*
+/scripts/**/verify-*
+/scripts/**/verify_*
