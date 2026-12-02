@@ -1,6 +1,6 @@
 # RideOS-UI 协作规则
 
-## 基础环境规则（2026-10-17 起，所有会话必读）
+## 基础环境规则（所有会话必读）
 
 - 本机 Windows 是唯一完整业务运行环境与数据源。测试服务器 `8.137.50.101` 只提供 Nginx、TLS/证书续期、域名验证和受限 SSH 隧道；不得在服务器或其他开发机重新部署后端、数据库、消费者、定时任务或第二份业务站点。
 - 司机端、乘客端（Android/iOS/微信小程序）及收银台统一 API：`https://rideos.api.wmbaby.cn`；实时连接统一：`wss://rideos.api.wmbaby.cn/ws/v1`。管理端：`https://rideos.admin.wmbaby.cn`；官网：`https://rideos.web.wmbaby.cn`。这些域名最终全部进入本机服务。
