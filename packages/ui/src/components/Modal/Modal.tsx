@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { CloseOutlined } from "@ant-design/icons";
 import { Button } from "../Button";
+import { useModalFocus } from "../../utils/modalFocus";
 
 export interface ModalProps {
   open?: boolean;
@@ -11,6 +12,7 @@ export interface ModalProps {
   footer?: ReactNode;
   width?: number | string;
   danger?: boolean;
+  alert?: boolean;
 }
 
 export function Modal({
@@ -21,14 +23,18 @@ export function Modal({
   footer,
   width = 440,
   danger,
+  alert,
 }: ModalProps) {
+  const { ref, titleId } = useModalFocus<HTMLDivElement>(Boolean(open), onClose);
   if (!open || typeof document === "undefined") return null;
   return createPortal(
     <div className="rideos-modal-root" role="presentation">
-      <button type="button" className="rideos-modal-mask" aria-label="关闭" onClick={onClose} />
-      <div className="rideos-modal" style={{ width }} role="dialog" aria-modal="true">
+      <button type="button" className="rideos-modal-mask" tabIndex={-1} aria-hidden="true" onClick={onClose} />
+      <div className="rideos-modal" ref={ref} tabIndex={-1} style={{ width }}
+        role={alert ? "alertdialog" : "dialog"} aria-modal="true"
+        aria-labelledby={title ? titleId : undefined} aria-label={title ? undefined : "弹窗"}>
         <header className="rideos-modal-head">
-          <h3>{title}</h3>
+          <h3 id={titleId}>{title}</h3>
           <button type="button" className="rideos-drawer-close" onClick={onClose} aria-label="关闭弹窗">
             <CloseOutlined />
           </button>

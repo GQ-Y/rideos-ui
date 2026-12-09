@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import type { CSSProperties, RefObject } from "react";
+import { registerModalPopup } from "./modalFocus";
 
 export type FloatingPlacement = "top" | "bottom" | "left" | "right" | "bottom-start" | "bottom-end";
 
@@ -92,6 +93,7 @@ export function useDismiss(
 ) {
   useEffect(() => {
     if (!open) return undefined;
+    const unregister = registerModalPopup(refs[0]?.current, refs[1]?.current);
     function onPointerDown(event: MouseEvent) {
       const target = event.target as Node | null;
       if (refs.some((ref) => ref.current?.contains(target))) return;
@@ -103,6 +105,7 @@ export function useDismiss(
     document.addEventListener("mousedown", onPointerDown);
     document.addEventListener("keydown", onKey);
     return () => {
+      unregister?.();
       document.removeEventListener("mousedown", onPointerDown);
       document.removeEventListener("keydown", onKey);
     };

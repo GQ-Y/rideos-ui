@@ -32,6 +32,10 @@ export function Example() {
 import "@rideos-ai/ui/tokens.css";
 ```
 
+### 抽屉与弹窗
+
+`Drawer` 和 `Modal` 用标题提供可读名称，打开时将焦点移入，关闭后回到触发控件。Tab 在当前弹层内循环，Escape 通过业务传入的 `onClose` 请求关闭。不可逆操作可用 `Modal` 的 `alert` 属性，并在取消按钮上设置 `data-modal-initial-focus`。
+
 ### 富文本编辑器
 
 ```tsx

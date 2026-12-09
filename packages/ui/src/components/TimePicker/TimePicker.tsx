@@ -5,6 +5,7 @@ import { ClockCircleOutlined, CloseCircleFilled } from "@ant-design/icons";
 import { cx } from "../../utils/cx";
 import { Button } from "../Button";
 import { useCalendarPosition } from "../../utils/calendarPosition";
+import { registerModalPopup } from "../../utils/modalFocus";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -103,6 +104,7 @@ export function TimePicker({
 
   useEffect(() => {
     if (!open) return;
+    const unregister = registerModalPopup(triggerRef.current, popupRef.current);
     function onPointerDown(event: MouseEvent) {
       const target = event.target as Node | null;
       if (triggerRef.current?.contains(target) || popupRef.current?.contains(target)) return;
@@ -114,6 +116,7 @@ export function TimePicker({
     document.addEventListener("mousedown", onPointerDown);
     document.addEventListener("keydown", onKey);
     return () => {
+      unregister?.();
       document.removeEventListener("mousedown", onPointerDown);
       document.removeEventListener("keydown", onKey);
     };

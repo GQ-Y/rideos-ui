@@ -3,6 +3,7 @@ import type { CSSProperties, KeyboardEvent as ReactKeyboardEvent, ReactNode } fr
 import { createPortal } from "react-dom";
 import { CloseCircleFilled, DownOutlined } from "@ant-design/icons";
 import { cx } from "../../utils/cx";
+import { registerModalPopup } from "../../utils/modalFocus";
 
 export type SelectValue = string | number;
 
@@ -109,6 +110,7 @@ export function Select({
   /* 打开期间:外点关闭、滚动/缩放跟随重新定位 */
   useEffect(() => {
     if (!open) return;
+    const unregister = registerModalPopup(triggerRef.current, popupRef.current);
     function onPointerDown(event: MouseEvent) {
       const target = event.target as Node | null;
       if (triggerRef.current?.contains(target) || popupRef.current?.contains(target)) return;
@@ -121,6 +123,7 @@ export function Select({
     window.addEventListener("resize", onReposition);
     window.addEventListener("scroll", onReposition, true);
     return () => {
+      unregister?.();
       document.removeEventListener("mousedown", onPointerDown);
       window.removeEventListener("resize", onReposition);
       window.removeEventListener("scroll", onReposition, true);
