@@ -6,7 +6,7 @@ import {
   useState,
 } from "react";
 import type { CSSProperties, ChangeEvent, KeyboardEvent, ReactNode } from "react";
-import type { JSONContent } from "@tiptap/core";
+import type { Editor, Extensions, JSONContent } from "@tiptap/core";
 import CharacterCount from "@tiptap/extension-character-count";
 import Color from "@tiptap/extension-color";
 import Highlight from "@tiptap/extension-highlight";
@@ -82,6 +82,9 @@ export interface RichTextEditorProps {
   placeholder?: string;
   /** 完整工具栏、基础工具栏或隐藏工具栏 */
   toolbar?: "full" | "basic" | false;
+  extensions?: Extensions;
+  renderToolbar?: (editor: Editor) => ReactNode;
+  enableDefaultImage?: boolean;
   disabled?: boolean;
   readOnly?: boolean;
   autoFocus?: boolean | "start" | "end" | "all";
@@ -200,6 +203,9 @@ export const RichTextEditor = forwardRef<RichTextEditorHandle, RichTextEditorPro
       onBlur,
       placeholder = "请输入内容…",
       toolbar = "full",
+      extensions,
+      renderToolbar,
+      enableDefaultImage = true,
       disabled = false,
       readOnly = false,
       autoFocus = false,
@@ -254,10 +260,10 @@ export const RichTextEditor = forwardRef<RichTextEditorHandle, RichTextEditorPro
           Color,
           Highlight.configure({ multicolor: true }),
           TextAlign.configure({ types: ["heading", "paragraph"] }),
-          Image.configure({
+          ...(enableDefaultImage ? [Image.configure({
             allowBase64: allowBase64Images,
             HTMLAttributes: { loading: "lazy" },
-          }),
+          })] : []),
           TableKit.configure({
             table: {
               resizable: true,
@@ -269,6 +275,7 @@ export const RichTextEditor = forwardRef<RichTextEditorHandle, RichTextEditorPro
           TaskItem.configure({ nested: true }),
           Placeholder.configure({ placeholder }),
           CharacterCount.configure({ limit: maxCharacters }),
+          ...(extensions ?? []),
         ],
         content: value ?? defaultValue,
         editable: !disabled && !readOnly,
@@ -298,7 +305,7 @@ export const RichTextEditor = forwardRef<RichTextEditorHandle, RichTextEditorPro
         onFocus: () => callbackRef.current.onFocus?.(),
         onBlur: () => callbackRef.current.onBlur?.(),
       },
-      [allowBase64Images, ariaLabel, autoFocus, defaultValue, editorClassName, maxCharacters, placeholder],
+      [allowBase64Images, ariaLabel, autoFocus, defaultValue, editorClassName, enableDefaultImage, extensions, maxCharacters, placeholder],
     );
 
     useEditorState({
@@ -635,7 +642,7 @@ export const RichTextEditor = forwardRef<RichTextEditorHandle, RichTextEditorPro
               >
                 <DisconnectOutlined />
               </ToolbarButton>
-              {isFullToolbar ? (
+              {isFullToolbar && enableDefaultImage ? (
                 <ToolbarButton
                   label="插入图片"
                   active={activePanel === "image"}
@@ -723,6 +730,8 @@ export const RichTextEditor = forwardRef<RichTextEditorHandle, RichTextEditorPro
             ) : null}
           </div>
         ) : null}
+
+        {toolbar !== false && !readOnly && editor ? renderToolbar?.(editor) : null}
 
         {activePanel === "link" && editor ? (
           <div

@@ -1,5 +1,12 @@
 # @rideos-ai/ui
 
+## 0.4.1
+
+### Patch Changes
+
+- Expose editor extensions and a custom toolbar for the website news editor, with optional control of the default image extension.
+- Include the main-branch fixes for date and time pickers, drawer and modal focus, select overlays, and upload controls already consumed by the management console.
+
 ## 0.4.0
 
 ### Minor Changes
