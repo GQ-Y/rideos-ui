@@ -26,7 +26,7 @@
     "gen": "node scripts/gen.mjs",
     "changeset": "changeset",
     "version-packages": "changeset version",
-    "release": "pnpm release:check && pnpm verify && changeset publish"
+    "release": "pnpm release:check && pnpm verify && changeset publish --no-git-tag"
   },
   "engines": {
     "node": ">=18"

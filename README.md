@@ -74,3 +74,7 @@ pnpm build
 ```
 
 各包输出 ESM、类型和 CSS。
+
+## 包发布
+
+运行 `pnpm release`。发布检查和项目验证通过后，Changesets 将新版本发布到 npm，并跳过 Git 打标签。
